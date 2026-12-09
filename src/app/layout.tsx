@@ -1,6 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
+import {
+  CALENDAR_URL,
+  LOGO_URL,
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_MODIFIED,
+  SITE_NAME,
+  SITE_PUBLISHED,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,16 +34,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://desahogo-pro.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Psicólogo Gratis y Apoyo Emocional en Colombia | Desahogo Pro — Escucha Radical Anónima",
-    template: "%s | Desahogo Pro Colombia",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "¿No tienes con quién hablar o no puedes pagar un psicólogo privado? En Desahogo Pro recibes 30 minutos de escucha radical, apoyo emocional anónimo y 100% gratuito en Colombia. Alivia el ataque de ansiedad, la soledad y el sobrepensar sin juicios.",
-  applicationName: "Desahogo Pro",
-  authors: [{ name: "Desahogo Pro Colombia" }],
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   generator: "Next.js",
+  category: "health",
+  formatDetection: { telephone: false },
   verification: {
     google: [
       "sKBM9diXkhrnE3-lZ7VAB6Ls9u_sL2Pqfw3QRQnbMys",
@@ -40,58 +54,45 @@ export const metadata: Metadata = {
     ],
   },
   keywords: [
-    // Búsquedas de alto volumen durante el año en Colombia
-    "psicologo gratis colombia",
-    "ayuda psicologica gratis",
-    "con quien hablar si me siento solo",
-    "no tengo con quien hablar",
-    "que hacer en un ataque de ansiedad",
-    "como dejar de sobrepensar",
-    "apoyo emocional gratuito colombia",
-    "chat de ayuda psicologica gratis",
-    "linea 106 bogota whatsapp",
-    "linea de atencion en crisis colombia",
-    "terapia psicologica gratis online",
-    "desahogo emocional anonimo",
-    "primeros auxilios psicologicos colombia",
-    "lineas de salud mental medellin cali barranquilla",
-    "escuchaderos colombia",
-    "ruido mental ansiedad depresion",
-    "con quien desahogarme gratis",
-    "dolor en el pecho tristeza vacio emocional",
+    "apoyo emocional gratis colombia",
+    "psicólogo gratis colombia",
+    "con quién hablar si me siento solo",
+    "no tengo con quién hablar",
+    "qué hacer en un ataque de ansiedad",
+    "cómo dejar de sobrepensar",
+    "línea 106 salud mental",
+    "escucha activa gratis",
+    "primeros auxilios emocionales",
+    "desahogo emocional anónimo",
   ],
   alternates: {
-    canonical: "https://desahogo-pro.vercel.app",
+    canonical: SITE_URL,
     languages: {
-      "es-CO": "https://desahogo-pro.vercel.app",
-      "es": "https://desahogo-pro.vercel.app",
+      "es-CO": SITE_URL,
+      "x-default": SITE_URL,
     },
   },
   openGraph: {
-    title: "Psicólogo Gratis y Apoyo Emocional Anónimo en Colombia | Desahogo Pro",
-    description:
-      "30 minutos de escucha radical y primeros auxilios emocionales en Colombia. Cuando no tienes con quién hablar o no puedes pagar terapia privada.",
-    url: "https://desahogo-pro.vercel.app",
-    siteName: "Desahogo Pro",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "es_CO",
     type: "website",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&h=630&q=85",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Desahogo Pro - Apoyo emocional y escucha gratuita en Colombia para ansiedad, soledad y ruido mental",
+        alt: "Desahogo Pro: apoyo emocional gratis y escucha anónima en Colombia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apoyo Emocional y Escucha Gratuita en Colombia | Desahogo Pro",
-    description:
-      "30 minutos de escucha radical y confidencial. Sin costo, sin sermones y sin juicio.",
-    images: [
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&h=630&q=85",
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -107,8 +108,7 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "CO",
     "geo.placename": "Colombia",
-    "language": "Spanish",
-    "google-site-verification": "sKBM9diXkhrnE3-lZ7VAB6Ls9u_sL2Pqfw3QRQnbMys",
+    "content-language": "es-CO",
   },
 };
 
@@ -122,58 +122,124 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://desahogo-pro.vercel.app/#website",
-        "url": "https://desahogo-pro.vercel.app",
-        "name": "Desahogo Pro Colombia - Apoyo Emocional y Escucha Gratuita",
-        "description": "Espacio voluntario gratuito y anónimo de escucha radical para quienes no pueden costear terapia psicológica privada.",
-        "inLanguage": "es-CO",
-        "potentialAction": {
-          "@type": "ReserveAction",
-          "target": "https://calendar.app.google/QUHZjk8fuGqnutdF9",
-          "name": "Reservar 30 Minutos de Escucha Gratis"
-        }
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: "Desahogo Pro Colombia",
+        description: SITE_DESCRIPTION,
+        inLanguage: "es-CO",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        inLanguage: "es-CO",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#service` },
+        primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE },
+        datePublished: SITE_PUBLISHED,
+        dateModified: SITE_MODIFIED,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["#respuesta-rapida", "h1"],
+        },
       },
       {
         "@type": "Organization",
-        "@id": "https://desahogo-pro.vercel.app/#organization",
-        "name": "Desahogo Pro",
-        "url": "https://desahogo-pro.vercel.app",
-        "logo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Colombia",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: LOGO_URL,
+          width: 512,
+          height: 512,
         },
-        "sameAs": [
-          "https://calendar.app.google/QUHZjk8fuGqnutdF9"
-        ]
+        image: OG_IMAGE,
+        description:
+          "Iniciativa voluntaria y humanitaria de escucha activa, anónima y gratuita en Colombia. No es un servicio clínico.",
+        areaServed: { "@type": "Country", name: "Colombia" },
+        knowsLanguage: "es-CO",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          url: CALENDAR_URL,
+          availableLanguage: "Spanish",
+          areaServed: "CO",
+        },
+        sameAs: [CALENDAR_URL],
       },
       {
         "@type": "Service",
-        "@id": "https://desahogo-pro.vercel.app/#service",
-        "name": "Apoyo Emocional y Escucha Radical 30 Minutos",
-        "serviceType": "Primeros Auxilios Emocionales y Escucha Activa",
-        "provider": {
-          "@id": "https://desahogo-pro.vercel.app/#organization"
+        "@id": `${SITE_URL}/#service`,
+        name: "Escucha radical de 30 minutos: apoyo emocional gratuito",
+        serviceType: "Escucha activa y primeros auxilios emocionales (voluntariado)",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "Colombia" },
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: CALENDAR_URL,
+          name: "Reserva en línea (videollamada o audio)",
         },
-        "areaServed": "Colombia",
-        "isAccessibleForFree": true,
-        "offers": {
+        isAccessibleForFree: true,
+        offers: {
           "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "COP",
-          "availability": "https://schema.org/InStock",
-          "url": "https://calendar.app.google/QUHZjk8fuGqnutdF9"
+          price: "0",
+          priceCurrency: "COP",
+          availability: "https://schema.org/InStock",
+          url: CALENDAR_URL,
         },
-        "description": "Sesión individual de 30 minutos de escucha atenta, empática y confidencial sin costo para desahogo de ansiedad, sobrepensar, tristeza, soledad o estrés en Colombia."
-      }
-    ]
+        potentialAction: {
+          "@type": "ReserveAction",
+          target: CALENDAR_URL,
+          name: "Reservar 30 minutos de escucha gratis",
+        },
+        description:
+          "Sesión individual de 30 minutos de escucha atenta, empática y confidencial, sin costo, para desahogar ansiedad, sobrepensar, tristeza, soledad o estrés en Colombia. No reemplaza terapia psicológica ni atención médica.",
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${SITE_URL}/#howto`,
+        name: "Cómo reservar una sesión gratuita de escucha en Desahogo Pro",
+        totalTime: "PT2M",
+        estimatedCost: {
+          "@type": "MonetaryAmount",
+          currency: "COP",
+          value: "0",
+        },
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Reserva tu horario",
+            text: "Haz clic en el botón de reserva y elige el horario que prefieras en Google Calendar.",
+            url: `${SITE_URL}/#como-funciona`,
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Nos conectamos",
+            text: "Recibes un enlace privado de videollamada o audio. Puedes mantener la cámara apagada.",
+            url: `${SITE_URL}/#como-funciona`,
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Sueltas la carga",
+            text: "Tienes 30 minutos de escucha honesta, sin juicios ni sermones.",
+            url: `${SITE_URL}/#como-funciona`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <html lang="es-CO" className={`${inter.variable} ${newsreader.variable} scroll-smooth`}>
       <head>
-        <meta name="google-site-verification" content="sKBM9diXkhrnE3-lZ7VAB6Ls9u_sL2Pqfw3QRQnbMys" />
-        <meta name="google-site-verification" content="OZ75py7ICHIeppJUS2_hiQfGcqXMB8ihxWo8-QjN0ew" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

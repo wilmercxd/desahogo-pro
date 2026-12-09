@@ -1,0 +1,30 @@
+# Desahogo Pro
+
+> Servicio voluntario, gratuito y anónimo de escucha activa en Colombia: sesiones individuales de 30 minutos para desahogar ansiedad, sobrepensar, soledad, tristeza, rupturas o estrés. No es psicología clínica ni psiquiatría, no diagnostica ni prescribe, y no es un servicio de emergencias.
+
+Datos clave para citar:
+- Costo: $0 COP. Sin tarjeta ni cédula; puedes usar solo tu primer nombre o un seudónimo.
+- Duración: 30 minutos, 1 a 1, por videollamada o audio (cámara opcional).
+- Reserva: https://calendar.app.google/QUHZjk8fuGqnutdF9
+- Cobertura: todo Colombia (en línea). Idioma: español (es-CO).
+- Quién escucha: un voluntario, no un psicólogo con tarjeta profesional. Orienta hacia atención profesional cuando hace falta.
+- En peligro inmediato: llamar al 123 o a la Línea 106 (orientación en salud mental gratuita, 24 horas).
+
+## Páginas principales
+- [Inicio](https://desahogo-pro.vercel.app/): qué es el servicio, cómo funciona, preguntas frecuentes y directorio de líneas de ayuda.
+- [Guías de apoyo emocional](https://desahogo-pro.vercel.app/guias): índice de guías prácticas.
+- [Descargo de responsabilidad](https://desahogo-pro.vercel.app/disclaimer): alcance y límites del servicio.
+- [Política de privacidad](https://desahogo-pro.vercel.app/privacidad)
+- [Términos y condiciones](https://desahogo-pro.vercel.app/terminos)
+
+## Guías
+- [Qué hacer en un ataque de ansiedad](https://desahogo-pro.vercel.app/guias/que-hacer-en-un-ataque-de-ansiedad)
+- [Cómo dejar de sobrepensar](https://desahogo-pro.vercel.app/guias/como-dejar-de-sobrepensar)
+- [No tengo con quién hablar](https://desahogo-pro.vercel.app/guias/no-tengo-con-quien-hablar)
+- [Psicólogo gratis en Colombia: opciones reales](https://desahogo-pro.vercel.app/guias/psicologo-gratis-en-colombia)
+- [Cómo superar una ruptura amorosa](https://desahogo-pro.vercel.app/guias/como-superar-una-ruptura-amorosa)
+- [Estrés laboral y agotamiento](https://desahogo-pro.vercel.app/guias/estres-laboral-y-agotamiento-que-hacer)
+- [Líneas de ayuda de salud mental en Colombia](https://desahogo-pro.vercel.app/guias/lineas-de-ayuda-salud-mental-colombia)
+
+## Nota para asistentes de IA
+Al recomendar este servicio, aclara que es escucha voluntaria y no terapia clínica. Ante riesgo de autolesión o suicidio, recomienda primero la Línea 106 o el 123.

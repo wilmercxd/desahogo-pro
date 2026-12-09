@@ -34,7 +34,7 @@ export function Navbar() {
             <div>
               <span className="font-semibold tracking-tight text-white text-base">
                 Desahogo <span className="text-teal-400 font-light">Pro</span>
-              </span>
+              </span>{" "}
               <span className="hidden sm:block text-[10px] text-zinc-400 -mt-1 tracking-wider uppercase">
                 Escucha Radical
               </span>
@@ -44,31 +44,31 @@ export function Navbar() {
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-zinc-300">
             <Link
-              href="#problema"
+              href="/#motivos"
               className="hover:text-white transition-colors"
             >
-              El Problema
+              ¿Qué sientes?
             </Link>
             <Link
-              href="#oferta"
+              href="/#oferta"
               className="hover:text-white transition-colors"
             >
               La Oferta (30 min)
             </Link>
             <Link
-              href="#beneficios"
-              className="hover:text-white transition-colors"
-            >
-              Lo Que Obtienes
-            </Link>
-            <Link
-              href="#como-funciona"
+              href="/#como-funciona"
               className="hover:text-white transition-colors"
             >
               Cómo Funciona
             </Link>
             <Link
-              href="#preguntas"
+              href="/guias"
+              className="hover:text-white transition-colors"
+            >
+              Guías
+            </Link>
+            <Link
+              href="/#preguntas"
               className="hover:text-white transition-colors"
             >
               Preguntas
@@ -104,35 +104,35 @@ export function Navbar() {
         {mobileMenuOpen && (
           <div className="lg:hidden glass-panel border-t border-white/[0.08] px-6 py-6 space-y-4 animate-fadeIn">
             <Link
-              href="#problema"
+              href="/#motivos"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
             >
-              El Problema
+              ¿Qué sientes?
             </Link>
             <Link
-              href="#oferta"
+              href="/#oferta"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
             >
               La Oferta (30 minutos)
             </Link>
             <Link
-              href="#beneficios"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
-            >
-              Lo Que Obtienes
-            </Link>
-            <Link
-              href="#como-funciona"
+              href="/#como-funciona"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
             >
               Cómo Funciona
             </Link>
             <Link
-              href="#preguntas"
+              href="/guias"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
+            >
+              Guías
+            </Link>
+            <Link
+              href="/#preguntas"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-zinc-200 hover:text-white text-sm py-1 font-medium"
             >

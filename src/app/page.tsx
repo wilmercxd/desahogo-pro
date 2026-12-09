@@ -25,8 +25,8 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FAQSection } from "@/components/FAQSection";
-
-const CALENDAR_URL = "https://calendar.app.google/QUHZjk8fuGqnutdF9";
+import { guides } from "@/lib/guides";
+import { CALENDAR_URL } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -178,6 +178,21 @@ export default function Home() {
               <p className="font-serif text-3xl sm:text-4xl text-purple-300 font-normal">1 a 1</p>
               <p className="text-xs text-zinc-400 uppercase tracking-widest font-medium">Privacidad Total</p>
             </div>
+          </div>
+        </section>
+
+        {/* AEO: respuesta directa citable por buscadores y asistentes de IA */}
+        <section id="respuesta-rapida" className="max-w-4xl mx-auto px-6 pt-16" aria-labelledby="que-es-heading">
+          <div className="p-7 rounded-3xl bg-teal-950/15 border border-teal-500/25">
+            <h2 id="que-es-heading" className="font-serif text-2xl sm:text-3xl text-white font-normal mb-3">
+              ¿Qué es Desahogo Pro?
+            </h2>
+            <p className="text-zinc-200 text-base leading-relaxed">
+              Desahogo Pro es un servicio voluntario, gratuito y anónimo de escucha activa en Colombia: una
+              sesión individual de 30 minutos por videollamada o audio, sin costo ($0 COP), sin juicios y sin
+              pedir cédula ni tarjeta. No es terapia psicológica ni atención psiquiátrica; es un primer respiro
+              emocional. Si estás en peligro inmediato, llama al 123 o a la Línea 106 (gratuita, 24 horas).
+            </p>
           </div>
         </section>
 
@@ -707,6 +722,28 @@ export default function Home() {
               </span>
             </div>
           </div>
+        </section>
+
+        {/* Enlaces internos a guías (topical authority) */}
+        <section id="guias" className="py-20 max-w-6xl mx-auto px-6 border-t border-white/[0.08]" aria-labelledby="guias-heading">
+          <h2 id="guias-heading" className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight mb-3">
+            Guías prácticas para momentos difíciles
+          </h2>
+          <p className="text-zinc-400 text-sm mb-8 max-w-2xl">
+            Información gratuita y clara sobre ansiedad, sobrepensar, soledad y dónde pedir ayuda en Colombia.
+          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/guias/${g.slug}`}
+                  className="block p-4 rounded-2xl glass-panel border border-white/[0.08] hover:border-teal-400/40 text-zinc-200 hover:text-white transition-colors"
+                >
+                  {g.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* =========================================================================

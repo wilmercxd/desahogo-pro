@@ -27,13 +27,23 @@ export function Footer() {
 
           {/* Columna 2: Navegación */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3">
               Explorar
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/#problema" className="hover:text-white transition-colors">
-                  El Problema
+                <Link href="/#motivos" className="hover:text-white transition-colors">
+                  ¿Qué estás sintiendo?
+                </Link>
+              </li>
+              <li>
+                <Link href="/guias" className="hover:text-white transition-colors">
+                  Guías de apoyo emocional
+                </Link>
+              </li>
+              <li>
+                <Link href="/guias/lineas-de-ayuda-salud-mental-colombia" className="hover:text-white transition-colors">
+                  Líneas de ayuda en Colombia
                 </Link>
               </li>
               <li>
@@ -61,9 +71,9 @@ export function Footer() {
 
           {/* Columna 3: Legal & Cumplimiento */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-3">
               Legal y Cumplimiento
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/privacidad" className="hover:text-white transition-colors">
