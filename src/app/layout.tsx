@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import {
   CALENDAR_URL,
@@ -247,6 +248,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#090a0f] text-[#f4f4f7] selection:bg-purple-900/40">
         {children}
+        <Analytics />
       </body>
     </html>
   );
